@@ -1,0 +1,13 @@
+services:
+  emby-115-proxy:
+    image: december1128/emby-115-proxy:latest
+    container_name: emby-115-proxy
+    restart: unless-stopped
+    ports:
+      - "9529:9529"
+      - "7011-7015:7011-7015"
+    environment:
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./config:/app/config
+      - ./strm:/strm
